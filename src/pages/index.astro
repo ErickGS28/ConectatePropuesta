@@ -1,0 +1,50 @@
+---
+import "./global.css";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import Routes from "../components/Routes.astro";
+import Gallery from "../components/Gallery.astro";
+import TikTok from "../components/TikTok.astro";
+import Testimonials from "../components/Testimonials.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import ScrollToTop from "../components/ScrollToTop.astro";
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/jpeg" href="/LogoConectate.jpeg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>Conéctate - Senderismo y Montañismo en Cuernavaca y CDMX</title>
+    <meta name="description" content="Experiencias de senderismo y montañismo para todos los niveles. Rutas guiadas en Cuernavaca, Morelos y CDMX. Calificación 4.9/5 en TripAdvisor." />
+    <meta name="keywords" content="senderismo, montañismo, Cuernavaca, CDMX, Nevado de Toluca, La Malinche, rutas, aventura, naturaleza" />
+
+    <meta property="og:title" content="Conéctate - Senderismo y Montañismo" />
+    <meta property="og:description" content="Personas más humanas y conscientes con su alrededor. Experiencias de senderismo para todos los niveles." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/LogoConectate.jpeg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Reem+Kufi:wght@400..700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <Hero />
+      <About />
+      <Routes />
+      <Gallery />
+      <TikTok />
+      <Testimonials />
+      <Contact />
+    </main>
+    <Footer />
+    <ScrollToTop />
+  </body>
+</html>

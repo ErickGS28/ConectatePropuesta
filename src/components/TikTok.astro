@@ -1,0 +1,57 @@
+---
+const tiktoks = [
+  { videoId: '7601704785066167559' },
+  { videoId: '7598366747166510343' },
+  { videoId: '7576841010135715079' },
+  { videoId: '7590934760789183751' },
+  { videoId: '7563856117797883144' },
+  { videoId: '7523412163998895378' }
+];
+---
+
+<section id="tiktoks" class="py-24 px-4 bg-white/5">
+  <div class="container mx-auto max-w-7xl">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">Nuestras Aventuras en TikTok</h2>
+      <div class="w-24 h-1 bg-white mx-auto mb-6"></div>
+      <p class="text-xl text-white/80 max-w-2xl mx-auto">
+        Vive nuestras experiencias y descubre la emoción del montañismo
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {tiktoks.map((tiktok) => (
+        <div class="flex justify-center items-center">
+          <div class="rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow bg-black max-w-sm w-full">
+            <div class="relative w-full overflow-hidden">
+              <div style="padding-bottom: 177%"></div>
+              <iframe
+                class="absolute top-0 left-0 w-full h-full"
+                src={`https://www.tiktok.com/player/v1/${tiktok.videoId}?autoplay=0&loop=1&controls=1&progress_bar=0&play_button=1&fullscreen_button=0&volume_control=1`}
+                allow="encrypted-media"
+                frameborder="0"
+                title={`TikTok ${tiktok.videoId}`}
+                loading="lazy"
+              >
+              </iframe>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="text-center mt-12">
+      <a
+        href="https://www.tiktok.com/@conectate.ct"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-3 bg-white text-[#0E1525] px-8 py-4 rounded-full font-semibold text-lg hover:bg-white/90 transition-all transform hover:scale-105"
+      >
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
+        </svg>
+        <span>Síguenos en TikTok</span>
+      </a>
+    </div>
+  </div>
+</section>

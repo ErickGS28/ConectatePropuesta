@@ -1,0 +1,56 @@
+---
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-[#0E1525]/95 backdrop-blur-sm border-b border-white/10">
+  <nav class="container mx-auto px-4 py-4">
+    <div class="flex items-center justify-between">
+      <a href="#hero" class="flex items-center space-x-3 hover:opacity-80 transition-opacity">
+        <img src="/LogoConectate.jpeg" alt="Conéctate Logo" class="h-12 w-12 rounded-lg object-cover" />
+        <span class="text-2xl font-bold">Conéctate</span>
+      </a>
+
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="#about" class="hover:text-white/70 transition-colors">Nosotros</a>
+        <a href="#routes" class="hover:text-white/70 transition-colors">Rutas</a>
+        <a href="#gallery" class="hover:text-white/70 transition-colors">Galería</a>
+        <a href="#tiktoks" class="hover:text-white/70 transition-colors">TikToks</a>
+        <a href="#testimonials" class="hover:text-white/70 transition-colors">Testimonios</a>
+        <a href="#contact" class="bg-white text-[#0E1525] px-6 py-2 rounded-full font-semibold hover:bg-white/90 transition-colors">
+          Contacto
+        </a>
+      </div>
+
+      <button id="menu-toggle" class="md:hidden focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 space-y-3">
+      <a href="#about" class="block hover:text-white/70 transition-colors">Nosotros</a>
+      <a href="#routes" class="block hover:text-white/70 transition-colors">Rutas</a>
+      <a href="#gallery" class="block hover:text-white/70 transition-colors">Galería</a>
+      <a href="#tiktoks" class="block hover:text-white/70 transition-colors">TikToks</a>
+      <a href="#testimonials" class="block hover:text-white/70 transition-colors">Testimonios</a>
+      <a href="#contact" class="block bg-white text-[#0E1525] px-6 py-2 rounded-full font-semibold hover:bg-white/90 transition-colors text-center">
+        Contacto
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  menuToggle?.addEventListener('click', () => {
+    mobileMenu?.classList.toggle('hidden');
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', () => {
+      mobileMenu?.classList.add('hidden');
+    });
+  });
+</script>

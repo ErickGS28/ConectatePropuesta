@@ -1,0 +1,147 @@
+---
+const routes = [
+  {
+    name: 'Amanecer en el Ajusco',
+    level: 'Principiante',
+    distance: '6 km',
+    altitude: '3,928 msnm',
+    description: 'Caminata con vistas impresionantes, ideal para iniciarse en el montañismo.',
+    icon: 'sunrise'
+  },
+  {
+    name: 'Nevado de Toluca',
+    level: 'Intermedio',
+    distance: '10 km',
+    altitude: '4,680 msnm',
+    description: 'Explora las lagunas del Sol y la Luna en uno de los volcanes más accesibles.',
+    icon: 'mountain'
+  },
+  {
+    name: 'La Malinche',
+    level: 'Intermedio',
+    distance: '14 km',
+    altitude: '4,461 msnm',
+    description: 'Ascenso desafiante con vistas panorámicas de volcanes y valles.',
+    icon: 'peak'
+  },
+  {
+    name: 'Sierra Negra',
+    level: 'Avanzado',
+    distance: '16 km',
+    altitude: '4,580 msnm',
+    description: 'Ruta exigente hacia uno de los picos más altos de México.',
+    icon: 'advanced'
+  },
+  {
+    name: 'Bosque Otomí',
+    level: 'Principiante',
+    distance: '8 km',
+    altitude: '3,000 msnm',
+    description: 'Conexión cultural y natural en bosques sagrados y centros ceremoniales.',
+    icon: 'forest'
+  },
+  {
+    name: 'Dinamos',
+    level: 'Principiante',
+    distance: '5 km',
+    altitude: '2,800 msnm',
+    description: 'Caminata familiar entre cascadas y vegetación frondosa.',
+    icon: 'waterfall'
+  }
+];
+
+const getLevelColor = (level: string) => {
+  switch(level) {
+    case 'Principiante': return 'bg-green-500/20 text-green-300 border-green-500/30';
+    case 'Intermedio': return 'bg-yellow-500/20 text-yellow-300 border-yellow-500/30';
+    case 'Avanzado': return 'bg-red-500/20 text-red-300 border-red-500/30';
+    default: return 'bg-white/20 text-white border-white/30';
+  }
+};
+---
+
+<section id="services" class="py-24 px-4 bg-white/5">
+  <div class="container mx-auto max-w-7xl">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">Nuestras Rutas</h2>
+      <div class="w-24 h-1 bg-white mx-auto mb-6"></div>
+      <p class="text-xl text-white/80 max-w-2xl mx-auto">
+        Experiencias diseñadas para todos los niveles, desde principiantes hasta montañistas experimentados
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {routes.map((route) => (
+        <div class="group bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 overflow-hidden hover:bg-white/10 hover:border-white/20 transition-all duration-300 hover:transform hover:scale-105">
+          <div class="p-8">
+            <div class="flex items-start justify-between mb-4">
+              <div class="w-14 h-14 bg-white/10 rounded-xl flex items-center justify-center group-hover:bg-white/20 transition-colors">
+                {route.icon === 'sunrise' && (
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                  </svg>
+                )}
+                {route.icon === 'mountain' && (
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                  </svg>
+                )}
+                {route.icon === 'peak' && (
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 11l7-7 7 7M5 19l7-7 7 7"/>
+                  </svg>
+                )}
+                {route.icon === 'advanced' && (
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                  </svg>
+                )}
+                {route.icon === 'forest' && (
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707"/>
+                    <circle cx="12" cy="12" r="4"/>
+                  </svg>
+                )}
+                {route.icon === 'waterfall' && (
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                  </svg>
+                )}
+              </div>
+              <span class={`px-3 py-1 rounded-full text-xs font-semibold border ${getLevelColor(route.level)}`}>
+                {route.level}
+              </span>
+            </div>
+
+            <h3 class="text-2xl font-bold mb-3">{route.name}</h3>
+            <p class="text-white/70 mb-6 leading-relaxed">{route.description}</p>
+
+            <div class="space-y-2 text-sm text-white/60">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                </svg>
+                <span>{route.distance}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+                </svg>
+                <span>{route.altitude}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="text-center mt-12">
+      <a
+        href="#contact"
+        class="inline-block bg-white text-[#0E1525] px-8 py-4 rounded-full font-semibold text-lg hover:bg-white/90 transition-all transform hover:scale-105"
+      >
+        Reserva tu Aventura
+      </a>
+    </div>
+  </div>
+</section>

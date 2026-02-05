@@ -1,0 +1,428 @@
+---
+const routes = [
+  {
+    name: 'Amanecer en el Ajusco',
+    level: 'Principiante',
+    category: 'Montañismo',
+    distance: '6 km',
+    altitude: '3,928 msnm',
+    duration: '4-5 horas',
+    description: 'Caminata con vistas impresionantes, ideal para iniciarse en el montañismo.',
+    fullDescription: 'Esta ruta es perfecta para quienes desean iniciarse en el montañismo. El Ajusco ofrece vistas panorámicas espectaculares de la Ciudad de México y sus alrededores. Durante el ascenso, atravesarás bosques de pinos y encinos, respirando aire puro mientras te alejas del bullicio de la ciudad. El punto culminante es presenciar el amanecer desde la cima, una experiencia que te conectará profundamente con la naturaleza y contigo mismo.',
+    highlights: ['Vistas panorámicas de CDMX', 'Bosques de pino', 'Amanecer espectacular', 'Fauna local'],
+    difficulty: 'Baja - Ideal para principiantes en montañismo',
+    image: '/rutas/ajusco.jpg'
+  },
+  {
+    name: 'Cofre de Perote',
+    level: 'Intermedio',
+    category: 'Montañismo',
+    distance: '10 km',
+    altitude: '4,680 msnm',
+    duration: '6-7 horas',
+    description: 'Explora las lagunas del Sol y la Luna en uno de los volcanes más accesibles.',
+    fullDescription: 'El Cofre de Perote es un volcán extinto que ofrece una experiencia única de alta montaña. La ruta te llevará a través de paisajes lunares y formaciones rocosas impresionantes. En días despejados, podrás observar el Pico de Orizaba, la montaña más alta de México. Esta aventura es perfecta para quienes buscan dar el siguiente paso en el montañismo, combinando belleza natural con un desafío físico moderado.',
+    highlights: ['Paisajes volcánicos', 'Vista del Pico de Orizaba', 'Formaciones rocosas', 'Alta montaña'],
+    difficulty: 'Media - Requiere buena condición física',
+    image: '/rutas/nevatodetoluca.jpg'
+  },
+  {
+    name: 'La Malinche',
+    level: 'Intermedio',
+    category: 'Montañismo',
+    distance: '14 km',
+    altitude: '4,461 msnm',
+    duration: '7-8 horas',
+    description: 'Ascenso desafiante con vistas panorámicas de volcanes y valles.',
+    fullDescription: 'La Malinche, también conocida como Matlalcuéyetl, es un volcán inactivo que te desafiará física y mentalmente. El ascenso atraviesa diferentes ecosistemas, desde bosques de oyamel hasta zonas alpinas. Desde la cumbre, tendrás vistas privilegiadas del Popocatépetl, Iztaccíhuatl y el Pico de Orizaba. Esta ruta es ideal para montañistas con experiencia que buscan superar sus límites.',
+    highlights: ['Vistas de 3 volcanes', 'Ecosistemas variados', 'Cumbre a 4,461 msnm', 'Bosques de oyamel'],
+    difficulty: 'Media-Alta - Exige resistencia y aclimatación',
+    image: '/rutas/malinche.jpg'
+  },
+  {
+    name: 'Sierra Negra',
+    level: 'Avanzado',
+    category: 'Montañismo',
+    distance: '16 km',
+    altitude: '4,580 msnm',
+    duration: '8-10 horas',
+    description: 'Ruta exigente hacia uno de los picos más altos de México.',
+    fullDescription: 'Sierra Negra es el quinto pico más alto de México y representa un desafío significativo para montañistas experimentados. La ruta demanda excelente condición física, aclimatación a la altura y determinación mental. Atravesarás terrenos volcánicos, enfrentarás el mal de altura y superarás tus límites personales. La recompensa es una sensación de logro incomparable y vistas que quitan el aliento.',
+    highlights: ['Quinto pico más alto de México', 'Terreno volcánico', 'Gran telescopio milimétrico', 'Desafío extremo'],
+    difficulty: 'Alta - Solo para montañistas experimentados',
+    image: '/rutas/sierranegra.jpg'
+  },
+  {
+    name: 'Bosque Otomí',
+    level: 'Principiante',
+    category: 'Senderismo',
+    distance: '8 km',
+    altitude: '3,000 msnm',
+    duration: '4-5 horas',
+    description: 'Conexión cultural y natural en bosques sagrados y centros ceremoniales.',
+    fullDescription: 'El Bosque Otomí es una experiencia que combina naturaleza e historia. Caminarás por senderos ancestrales utilizados por la cultura Otomí, visitando centros ceremoniales y aprendiendo sobre las tradiciones locales. Los bosques de oyamel y pino te envolverán en un ambiente místico y tranquilo. Esta ruta es perfecta para familias y quienes buscan una experiencia cultural además de contacto con la naturaleza.',
+    highlights: ['Centros ceremoniales', 'Bosques ancestrales', 'Historia Otomí', 'Apto para familias'],
+    difficulty: 'Baja - Accesible para todos los niveles',
+    image: '/rutas/bosqueotomi.jpg'
+  },
+  {
+    name: 'Dinamos',
+    level: 'Principiante',
+    category: 'Senderismo',
+    distance: '5 km',
+    altitude: '2,800 msnm',
+    duration: '3-4 horas',
+    description: 'Caminata familiar entre cascadas y vegetación frondosa.',
+    fullDescription: 'Los Dinamos es el escape perfecto del estrés urbano. Esta ruta familiar te lleva por senderos sombreados junto a arroyos cristalinos y cascadas refrescantes. La vegetación exuberante y el sonido del agua crean un ambiente relajante y revitalizante. Ideal para tu primera experiencia de senderismo o para compartir con familia y amigos, incluyendo niños. Disfruta de áreas de descanso, puentes colgantes y la belleza natural a solo minutos de la ciudad.',
+    highlights: ['Cascadas y arroyos', 'Vegetación exuberante', 'Puentes colgantes', 'Ideal para familias'],
+    difficulty: 'Muy Baja - Perfecto para principiantes y familias',
+    image: '/rutas/dinamos.jpg'
+  }
+];
+
+const getLevelColor = (level: string) => {
+  switch(level) {
+    case 'Principiante': return 'bg-green-500/20 text-green-300 border-green-500/30';
+    case 'Intermedio': return 'bg-yellow-500/20 text-yellow-300 border-yellow-500/30';
+    case 'Avanzado': return 'bg-red-500/20 text-red-300 border-red-500/30';
+    default: return 'bg-white/20 text-white border-white/30';
+  }
+};
+---
+
+<section id="routes" class="py-24 px-4 bg-white/5">
+  <div class="container mx-auto max-w-7xl">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">Nuestras Rutas</h2>
+      <div class="w-24 h-1 bg-white mx-auto mb-6"></div>
+      <p class="text-xl text-white/80 max-w-2xl mx-auto">
+        Experiencias diseñadas para todos los niveles, desde principiantes hasta montañistas experimentados
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {routes.map((route, index) => (
+        <div class="group bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 overflow-hidden hover:bg-white/10 hover:border-white/20 transition-all duration-300 hover:transform hover:scale-105">
+          <div class="relative h-90 overflow-hidden">
+            <img
+              src={route.image}
+              alt={route.name}
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              loading={index < 3 ? "eager" : "lazy"}
+            />
+            <div class="absolute top-4 right-4">
+              <span class={`px-3 py-1 rounded-full text-xs font-semibold border backdrop-blur-sm ${getLevelColor(route.level)}`}>
+                {route.level}
+              </span>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 bg-linear-to-t from-[#0E1525]/90 to-transparent p-4">
+              <p class="text-sm font-semibold text-white/80">{route.category}</p>
+            </div>
+          </div>
+
+          <div class="p-6">
+            <h3 class="text-2xl font-bold mb-3">{route.name}</h3>
+            <p class="text-white/70 mb-4 leading-relaxed line-clamp-2">{route.description}</p>
+
+            <div class="flex items-center gap-4 text-sm text-white/60 mb-4">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                </svg>
+                <span>{route.distance}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+                </svg>
+                <span>{route.altitude}</span>
+              </div>
+            </div>
+
+            <button class="route-detail-btn w-full bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors" data-route-index={index}>
+              Ver detalles
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="text-center mt-12">
+      <a
+        href="#contact"
+        class="inline-block bg-white text-[#0E1525] px-8 py-4 rounded-full font-semibold text-lg hover:bg-white/90 transition-all transform hover:scale-105"
+      >
+        Reserva tu Aventura
+      </a>
+    </div>
+  </div>
+</section>
+
+<div id="route-modal" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center p-4">
+  <div class="relative max-w-3xl w-full max-h-[90vh] flex flex-col">
+    <button id="close-route-modal" class="absolute -top-4 -right-4 bg-white text-[#0E1525] rounded-full w-10 h-10 flex items-center justify-center hover:bg-white/90 transition-colors z-10">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+
+    <div class="bg-[#0E1525] rounded-2xl overflow-hidden border border-white/20 flex flex-col max-h-full">
+      <div class="relative h-48 shrink-0">
+        <img id="modal-route-image" src="" alt="" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-linear-to-t from-[#0E1525] via-[#0E1525]/50 to-transparent"></div>
+        <div class="absolute bottom-4 left-4 right-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span id="modal-route-category" class="px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs font-semibold"></span>
+            <span id="modal-route-level" class="px-3 py-1 backdrop-blur-sm rounded-full text-xs font-semibold border"></span>
+          </div>
+          <h2 id="modal-route-name" class="text-2xl font-bold"></h2>
+        </div>
+      </div>
+
+      <div class="overflow-y-auto flex-1 p-6">
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="bg-white/5 rounded-lg p-3 border border-white/10">
+            <div class="flex items-center gap-1 mb-1 text-white/60">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+              </svg>
+              <span class="text-xs">Distancia</span>
+            </div>
+            <p id="modal-route-distance" class="text-lg font-bold"></p>
+          </div>
+
+          <div class="bg-white/5 rounded-lg p-3 border border-white/10">
+            <div class="flex items-center gap-1 mb-1 text-white/60">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+              </svg>
+              <span class="text-xs">Altitud</span>
+            </div>
+            <p id="modal-route-altitude" class="text-lg font-bold"></p>
+          </div>
+
+          <div class="bg-white/5 rounded-lg p-3 border border-white/10">
+            <div class="flex items-center gap-1 mb-1 text-white/60">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span class="text-xs">Duración</span>
+            </div>
+            <p id="modal-route-duration" class="text-lg font-bold"></p>
+          </div>
+        </div>
+
+        <div class="mb-5">
+          <h3 class="text-lg font-bold mb-2">Descripción</h3>
+          <p id="modal-route-full-description" class="text-white/80 leading-relaxed text-sm"></p>
+        </div>
+
+        <div class="mb-5">
+          <h3 class="text-lg font-bold mb-2">Dificultad</h3>
+          <p id="modal-route-difficulty" class="text-white/80 text-sm"></p>
+        </div>
+
+        <div class="mb-6">
+          <h3 class="text-lg font-bold mb-3">Puntos Destacados</h3>
+          <ul id="modal-route-highlights" class="grid grid-cols-1 gap-2"></ul>
+        </div>
+
+        <button
+          id="reserve-route-btn"
+          class="block w-full bg-white text-[#0E1525] text-center px-6 py-3 rounded-full font-semibold hover:bg-white/90 transition-all transform hover:scale-105"
+        >
+          Reservar esta Ruta
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const routeData = [
+    {
+      name: 'Amanecer en el Ajusco',
+      level: 'Principiante',
+      category: 'Montañismo',
+      distance: '6 km',
+      altitude: '3,928 msnm',
+      duration: '4-5 horas',
+      fullDescription: 'Esta ruta es perfecta para quienes desean iniciarse en el montañismo. El Ajusco ofrece vistas panorámicas espectaculares de la Ciudad de México y sus alrededores. Durante el ascenso, atravesarás bosques de pinos y encinos, respirando aire puro mientras te alejas del bullicio de la ciudad. El punto culminante es presenciar el amanecer desde la cima, una experiencia que te conectará profundamente con la naturaleza y contigo mismo.',
+      highlights: ['Vistas panorámicas de CDMX', 'Bosques de pino', 'Amanecer espectacular', 'Fauna local'],
+      difficulty: 'Baja - Ideal para principiantes en montañismo',
+      image: '/rutas/ajusco.jpg'
+    },
+    {
+      name: 'Cofre de Perote',
+      level: 'Intermedio',
+      category: 'Montañismo',
+      distance: '10 km',
+      altitude: '4,680 msnm',
+      duration: '6-7 horas',
+      fullDescription: 'El Cofre de Perote es un volcán extinto que ofrece una experiencia única de alta montaña. La ruta te llevará a través de paisajes lunares y formaciones rocosas impresionantes. En días despejados, podrás observar el Pico de Orizaba, la montaña más alta de México. Esta aventura es perfecta para quienes buscan dar el siguiente paso en el montañismo, combinando belleza natural con un desafío físico moderado.',
+      highlights: ['Paisajes volcánicos', 'Vista del Pico de Orizaba', 'Formaciones rocosas', 'Alta montaña'],
+      difficulty: 'Media - Requiere buena condición física',
+      image: '/rutas/nevatodetoluca.jpg'
+    },
+    {
+      name: 'La Malinche',
+      level: 'Intermedio',
+      category: 'Montañismo',
+      distance: '14 km',
+      altitude: '4,461 msnm',
+      duration: '7-8 horas',
+      fullDescription: 'La Malinche, también conocida como Matlalcuéyetl, es un volcán inactivo que te desafiará física y mentalmente. El ascenso atraviesa diferentes ecosistemas, desde bosques de oyamel hasta zonas alpinas. Desde la cumbre, tendrás vistas privilegiadas del Popocatépetl, Iztaccíhuatl y el Pico de Orizaba. Esta ruta es ideal para montañistas con experiencia que buscan superar sus límites.',
+      highlights: ['Vistas de 3 volcanes', 'Ecosistemas variados', 'Cumbre a 4,461 msnm', 'Bosques de oyamel'],
+      difficulty: 'Media-Alta - Exige resistencia y aclimatación',
+      image: '/rutas/malinche.jpg'
+    },
+    {
+      name: 'Sierra Negra',
+      level: 'Avanzado',
+      category: 'Montañismo',
+      distance: '16 km',
+      altitude: '4,580 msnm',
+      duration: '8-10 horas',
+      fullDescription: 'Sierra Negra es el quinto pico más alto de México y representa un desafío significativo para montañistas experimentados. La ruta demanda excelente condición física, aclimatación a la altura y determinación mental. Atravesarás terrenos volcánicos, enfrentarás el mal de altura y superarás tus límites personales. La recompensa es una sensación de logro incomparable y vistas que quitan el aliento.',
+      highlights: ['Quinto pico más alto de México', 'Terreno volcánico', 'Gran telescopio milimétrico', 'Desafío extremo'],
+      difficulty: 'Alta - Solo para montañistas experimentados',
+      image: '/rutas/sierranegra.jpg'
+    },
+    {
+      name: 'Bosque Otomí',
+      level: 'Principiante',
+      category: 'Senderismo',
+      distance: '8 km',
+      altitude: '3,000 msnm',
+      duration: '4-5 horas',
+      fullDescription: 'El Bosque Otomí es una experiencia que combina naturaleza e historia. Caminarás por senderos ancestrales utilizados por la cultura Otomí, visitando centros ceremoniales y aprendiendo sobre las tradiciones locales. Los bosques de oyamel y pino te envolverán en un ambiente místico y tranquilo. Esta ruta es perfecta para familias y quienes buscan una experiencia cultural además de contacto con la naturaleza.',
+      highlights: ['Centros ceremoniales', 'Bosques ancestrales', 'Historia Otomí', 'Apto para familias'],
+      difficulty: 'Baja - Accesible para todos los niveles',
+      image: '/rutas/bosqueotomi.jpg'
+    },
+    {
+      name: 'Dinamos',
+      level: 'Principiante',
+      category: 'Senderismo',
+      distance: '5 km',
+      altitude: '2,800 msnm',
+      duration: '3-4 horas',
+      fullDescription: 'Los Dinamos es el escape perfecto del estrés urbano. Esta ruta familiar te lleva por senderos sombreados junto a arroyos cristalinos y cascadas refrescantes. La vegetación exuberante y el sonido del agua crean un ambiente relajante y revitalizante. Ideal para tu primera experiencia de senderismo o para compartir con familia y amigos, incluyendo niños. Disfruta de áreas de descanso, puentes colgantes y la belleza natural a solo minutos de la ciudad.',
+      highlights: ['Cascadas y arroyos', 'Vegetación exuberante', 'Puentes colgantes', 'Ideal para familias'],
+      difficulty: 'Muy Baja - Perfecto para principiantes y familias',
+      image: '/rutas/dinamos.jpg'
+    }
+  ];
+
+  const getLevelColorClass = (level: string): string => {
+    switch(level) {
+      case 'Principiante': return 'bg-green-500/20 text-green-300 border-green-500/30';
+      case 'Intermedio': return 'bg-yellow-500/20 text-yellow-300 border-yellow-500/30';
+      case 'Avanzado': return 'bg-red-500/20 text-red-300 border-red-500/30';
+      default: return 'bg-white/20 text-white border-white/30';
+    }
+  };
+
+  const modal = document.getElementById('route-modal');
+  const closeModalBtn = document.getElementById('close-route-modal');
+  const detailButtons = document.querySelectorAll('.route-detail-btn');
+
+  function openModal(index: number): void {
+    const route = routeData[index];
+    if (!route || !modal) return;
+
+    const modalImage = document.getElementById('modal-route-image') as HTMLImageElement;
+    const modalName = document.getElementById('modal-route-name');
+    const modalCategory = document.getElementById('modal-route-category');
+    const modalDistance = document.getElementById('modal-route-distance');
+    const modalAltitude = document.getElementById('modal-route-altitude');
+    const modalDuration = document.getElementById('modal-route-duration');
+    const modalDescription = document.getElementById('modal-route-full-description');
+    const modalDifficulty = document.getElementById('modal-route-difficulty');
+    const levelBadge = document.getElementById('modal-route-level');
+    const highlightsList = document.getElementById('modal-route-highlights');
+
+    if (modalImage) {
+      modalImage.src = route.image;
+      modalImage.alt = route.name;
+    }
+    if (modalName) modalName.textContent = route.name;
+    if (modalCategory) modalCategory.textContent = route.category;
+    if (modalDistance) modalDistance.textContent = route.distance;
+    if (modalAltitude) modalAltitude.textContent = route.altitude;
+    if (modalDuration) modalDuration.textContent = route.duration;
+    if (modalDescription) modalDescription.textContent = route.fullDescription;
+    if (modalDifficulty) modalDifficulty.textContent = route.difficulty;
+
+    if (levelBadge) {
+      levelBadge.textContent = route.level;
+      levelBadge.className = `px-4 py-1 backdrop-blur-sm rounded-full text-sm font-semibold border ${getLevelColorClass(route.level)}`;
+    }
+
+    if (highlightsList) {
+      highlightsList.innerHTML = route.highlights.map(highlight =>
+        `<li class="flex items-center gap-2 text-white/80 text-sm">
+          <svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+          </svg>
+          <span>${highlight}</span>
+        </li>`
+      ).join('');
+    }
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(): void {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  detailButtons.forEach((btn) => {
+    btn.addEventListener('click', (e: Event) => {
+      e.preventDefault();
+      const target = e.currentTarget as HTMLElement;
+      const indexStr = target.getAttribute('data-route-index');
+      if (indexStr) {
+        const index = parseInt(indexStr, 10);
+        openModal(index);
+      }
+    });
+  });
+
+  closeModalBtn?.addEventListener('click', closeModal);
+
+  const reserveBtn = document.getElementById('reserve-route-btn');
+  reserveBtn?.addEventListener('click', () => {
+    closeModal();
+    setTimeout(() => {
+      const contactSection = document.getElementById('contact');
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 300);
+  });
+
+  modal?.addEventListener('click', (e: MouseEvent) => {
+    if (e.target === modal) closeModal();
+  });
+
+  document.addEventListener('keydown', (e: KeyboardEvent) => {
+    if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+      closeModal();
+    }
+  });
+</script>
+
+<style>
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

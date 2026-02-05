@@ -1,0 +1,143 @@
+---
+const galleryImages = [
+  'acantilado.jpg', 'amanecer.jpg', 'bosque.jpg', 'bosque2.jpg', 'cieloEstrellado.jpg',
+  'fauna.jpg', 'flora.jpg', 'gruta.jpg', 'hike1.jpg', 'hike2.jpg', 'lago.jpg', 'lago2.jpg',
+  'lago4.jpg', 'lago5.jpg', 'lago7.jpg', 'landscape.jpg', 'landscape10.jpg', 'landscape11.jpg',
+  'landscape12.jpg', 'landscape13.jpg', 'landscape2.jpg', 'landscape3.jpg', 'landscape4.jpg',
+  'landscape5.jpg', 'landscape6.jpg', 'landscape7.jpg', 'landscape8.jpg', 'landscape9.jpg',
+  'montania.jpg', 'montania2.jpg', 'montania3.jpg', 'nubes.jpg', 'puente.jpg', 'river.jpg',
+  'river2.jpg', 'river3.jpg', 'river4.jpg', 'river5.jpg', 'sky.jpg', 'snow.jpg', 'snow2.jpg',
+  'snow3.jpg', 'snow4.jpg', 'volcan.jpg', 'volcan1.jpg'
+];
+
+const inspirationalWords = [
+  'Conecta', 'Descubre', 'Supérate', 'Explora', 'Aventura', 'Inspírate',
+  'Trasciende', 'Libérate', 'Vive', 'Respira', 'Siente', 'Conquista',
+  'Asciende', 'Renace', 'Transforma', 'Desafíate', 'Crece', 'Fluye',
+  'Despierta', 'Evoluciona', 'Atrévete', 'Reconéctate', 'Desconecta', 'Equilibra'
+];
+
+const getRandomWord = (index: number) => {
+  const seededIndex = (index * 7) % inspirationalWords.length;
+  return inspirationalWords[seededIndex];
+};
+---
+
+<section id="gallery" class="py-24 px-4">
+  <div class="container mx-auto max-w-7xl">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">Galería de Experiencias</h2>
+      <div class="w-24 h-1 bg-white mx-auto mb-6"></div>
+      <p class="text-xl text-white/80 max-w-2xl mx-auto">
+        Descubre los lugares increíbles que visitarás en nuestras aventuras
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      {galleryImages.map((image, index) => (
+        <div class="gallery-item group relative aspect-square overflow-hidden rounded-xl cursor-pointer">
+          <img
+            src={`/gallery/${image}`}
+            alt={`Experiencia ${index + 1}`}
+            loading={index < 8 ? "eager" : "lazy"}
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0E1525]/90 via-[#0E1525]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <p class="text-3xl md:text-4xl font-bold tracking-wide">{getRandomWord(index)}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<div id="modal" class="fixed inset-0 bg-black/95 z-50 hidden items-center justify-center p-4">
+  <button id="close-modal" class="absolute top-4 right-4 text-white hover:text-white/70 transition-colors">
+    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+    </svg>
+  </button>
+  <button id="prev-image" class="absolute left-4 text-white hover:text-white/70 transition-colors">
+    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+    </svg>
+  </button>
+  <img id="modal-image" src="" alt="" class="max-w-full max-h-full object-contain" />
+  <button id="next-image" class="absolute right-4 text-white hover:text-white/70 transition-colors">
+    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+    </svg>
+  </button>
+</div>
+
+<script>
+  const galleryItems = document.querySelectorAll('.gallery-item');
+  const modal = document.getElementById('modal');
+  const modalImage = document.getElementById('modal-image') as HTMLImageElement;
+  const closeModal = document.getElementById('close-modal');
+  const prevImage = document.getElementById('prev-image');
+  const nextImage = document.getElementById('next-image');
+
+  let currentIndex = 0;
+  const images = Array.from(galleryItems).map(item => {
+    const img = item.querySelector('img');
+    return {
+      src: img?.src || '',
+      alt: img?.alt || ''
+    };
+  });
+
+  galleryItems.forEach((item, index) => {
+    item.addEventListener('click', () => {
+      currentIndex = index;
+      showModal();
+    });
+  });
+
+  function showModal() {
+    if (modal && modalImage) {
+      modalImage.src = images[currentIndex].src;
+      modalImage.alt = images[currentIndex].alt;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function hideModal() {
+    if (modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+  }
+
+  closeModal?.addEventListener('click', hideModal);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) hideModal();
+  });
+
+  prevImage?.addEventListener('click', () => {
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+    showModal();
+  });
+
+  nextImage?.addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % images.length;
+    showModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!modal?.classList.contains('hidden')) {
+      if (e.key === 'Escape') hideModal();
+      if (e.key === 'ArrowLeft') {
+        currentIndex = (currentIndex - 1 + images.length) % images.length;
+        showModal();
+      }
+      if (e.key === 'ArrowRight') {
+        currentIndex = (currentIndex + 1) % images.length;
+        showModal();
+      }
+    }
+  });
+</script>
